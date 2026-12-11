@@ -12,7 +12,7 @@
 # .dockerignore excludes them and the images only receive their configuration at run time.
 
 # ------------------------------------------------------------------------------ python build
-FROM python:3.12-slim AS py-build
+FROM python:3.13-slim AS py-build
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 WORKDIR /src
@@ -26,7 +26,7 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install -c backend/requirements.lock.txt .
 
 # ---------------------------------------------------------------------------------- api image
-FROM python:3.12-slim AS api
+FROM python:3.13-slim AS api
 
 LABEL org.opencontainers.image.title="PassAudit API" \
       org.opencontainers.image.description="Local-first password auditing API and CLI" \
